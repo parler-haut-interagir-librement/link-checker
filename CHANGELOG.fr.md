@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c76ff6b79e0bae307d86fff31f8ea9715104c0d925bfb2c33946e0c5c311ac9e -->
+<!-- phil-dev source-sha256=ab4a29d5b809afa789c4c57a51c7bdeb9cfde2107293b0c34c9a686f9a9f3f62 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,15 @@ Tous les changements notables de `phil/link-checker` sont consignés dans ce fic
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.1.2-alpha - 2026-12-11
 
-La prochaine version est la 0.1.1-alpha.
+### Modifié
+
+- Exige `phil/safe-http` 0.3.0-alpha et `phil/url` 0.1.6-alpha, publiées en même temps que cette version ; les versions
+  antérieures ne sont plus acceptées.
+- Accepte `phil/safe-http` 0.4, la version mineure qu'ouvre sa branche principale, en plus de la 0.3.
+
+## 0.1.1-alpha - 2026-12-01
 
 ### Sécurité
 
