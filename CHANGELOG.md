@@ -6,6 +6,20 @@ All notable changes to `phil/link-checker` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.3-alpha - 2026-12-16
+
+### Changed
+
+- Requires `phil/safe-http` 0.5 and `phil/url` 0.2, the minor versions published on 2026-12-15, and no earlier ones.
+
+### Security
+
+- Requires `symfony/http-client` 8.2.2: the security releases of Symfony of 2026-12-16 fix the advisories on the earlier
+  versions, which are no longer accepted. The advisories fixed: `symfony/http-client` `CVE-2026-151740` (high),
+  `CVE-2026-149624`, `CVE-2026-149625`, `CVE-2026-149634`, `CVE-2026-149651`, `CVE-2026-149652`, `CVE-2026-151737`,
+  `CVE-2026-151741` and `CVE-2026-149626`.
+- Requires `phil/safe-http` 0.5.1-alpha, its latest security release; earlier versions are no longer accepted.
+
 ## 0.1.2-alpha - 2026-12-11
 
 ### Changed
