@@ -1,5 +1,4 @@
-<!-- phil-dev source-sha256=0f9400c76fca00cf465b85ee004af1f12bb3add1361d5be80cf08776a6e1b226 -->
-<!-- phil-dev source-sha256=x -->
+<!-- phil-dev source-sha256=5e13cf1ecd71b3a8b06d202b0d4b51264f4edb6a556ccb8d9adfb3e15485db23 -->
 # phil/link-checker
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/link-checker/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/link-checker)
@@ -37,6 +36,7 @@ nomme un lien est jamais demandée : le vérificateur ne suit jamais un lien plu
 | `IntervalThrottle` et le port `HostThrottle` : un rythme par hôte, sur une horloge | Implémenté et testé |
 | `LinkChecker` : la classification, les ancres des pages internes, `InternalPages`, le cache, les lots | Implémenté et testé |
 | `LinkReport`, `CheckedLink` : le rapport en texte et en JSON | Implémenté et testé |
+| `RobotsPolicy`, `RobotsTxtPolicy`, `RobotsRules` : exclusions du robots.txt expliquées ; un échantillon par hôte | Implémenté et testé |
 | Le port `DeadLinkFixer` | Déclaré ; implémenté par un bundle ou par l'application |
 
 ## Documentation

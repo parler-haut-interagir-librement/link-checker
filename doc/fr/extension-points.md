@@ -1,5 +1,4 @@
-<!-- phil-dev source-sha256=4121407367d476f62bdc13d558c773f7a37bb558930c5fdc09fc1664b57b27af -->
-<!-- phil-dev source-sha256=x -->
+<!-- phil-dev source-sha256=bbae74d4e6a648ba5535a9b1977ea6ce7f2a8f2b2e413f163bd495dddff50b3b -->
 # Points d'extension
 
 La bibliothèque est dans ses versions `0.x` : les ports, les objets-valeurs et les exceptions peuvent changer dans une
@@ -10,7 +9,7 @@ version mineure, ce que dit le journal des modifications. Ils sont destinés à 
 | Port | Implémenté par | Rôle |
 |---|---|---|
 | `Contract\LinkProbe` | `HttpLinkProbe`, ou une doublure de test | vérifie une adresse, et donne le HTML d'une page sur demande |
-| `Contract\HostThrottle` | `IntervalThrottle`, ou un limiteur partagé | attend qu'une requête vers un hôte puisse partir |
+| `Contract\HostThrottle` | `IntervalThrottle`, ou un limiteur partagé | attend qu'une requête vers un hôte puisse partir ; retient un hôte qui le demande par `Retry-After` |
 | `Contract\InternalPages` | l'application | donne le HTML d'une page du site sans requête |
 | `Contract\DeadLinkFixer` | un bundle ou l'application | répare un lien cassé ou redirigé d'un rapport |
 
@@ -62,13 +61,19 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
 final readonly class SharedThrottle implements HostThrottle
 {
-    public function __construct(private RateLimiterFactoryInterface $limiters)
+    public function __construct(private RateLimiterFactoryInterface $limiters, private HostPauses $pauses)
     {
     }
 
     public function wait(string $host): void
     {
         $this->limiters->create($host)->reserve()->wait();
+    }
+
+    public function postpone(string $host, float $seconds): void
+    {
+        // The host asked for a pause with Retry-After: the shared store keeps it for every worker.
+        $this->pauses->hold($host, $seconds);
     }
 }
 ```
