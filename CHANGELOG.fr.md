@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7458de8c08760cbc52a35c732f7f0a69290209a66ed12f723215b6b4dad12cc4 -->
+<!-- phil-dev source-sha256=9cb2bb05684bfd4307badac421c68c3b1d27aa9c9294a54c7245bcb0c7436b92 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `phil/link-checker` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-26
+
+### Modifié
+
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+
+### Sécurité
+
+- Les mots d'une image étaient relus pour chaque candidat de son `srcset`, et ceux de liens imbriqués pour chaque lien
+  autour d'eux : une page de 500 Ko prenait 12 secondes, une de 4 Mo plus de 30. Ils sont lus une fois par élément, et
+  dans la limite de deux fois `maxBytes` par contenu, comptés par nœud et par octet ; au-delà, l'extraction s'arrête et
+  dit qu'elle est tronquée (audit P-96).
 
 ## 0.2.0-alpha - 2026-12-22
 

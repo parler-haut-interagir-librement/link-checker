@@ -6,6 +6,19 @@ All notable changes to `phil/link-checker` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2026-12-26
+
+### Changed
+
+- Accepts `phil/safe-http` 0.6, the minor version its main branch opens, as well as 0.5.1.
+
+### Security
+
+- The words of an image were read again for each candidate of its `srcset`, and those of links nested in one another for
+  each link around them: a page of 500 KB took 12 seconds, one of 4 MB more than 30. They are read once for each element,
+  and within twice `maxBytes` for a content, counted by the node and by the byte; past it, the extraction stops and says
+  it was truncated (audit P-96).
+
 ## 0.2.0-alpha - 2026-12-22
 
 ### Added
